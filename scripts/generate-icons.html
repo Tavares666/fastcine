@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Ícones - Carcará</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .icon-preview {
+            display: inline-block;
+            margin: 10px;
+            text-align: center;
+        }
+        .icon-preview canvas {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .download-btn {
+            display: block;
+            margin: 10px auto;
+            padding: 10px 20px;
+            background-color: #1e3a8a;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .download-btn:hover {
+            background-color: #1e40af;
+        }
+        .instructions {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Gerador de Ícones - Carcará</h1>
+        <p>Clique nos botões abaixo para baixar os ícones do carcará em diferentes tamanhos:</p>
+        
+        <div class="instructions">
+            <h3>📋 Instruções:</h3>
+            <ol>
+                <li>Clique nos botões "Download" para baixar cada tamanho de ícone</li>
+                <li>Renomeie os arquivos conforme necessário</li>
+                <li>Substitua os arquivos existentes na pasta <code>assets/images/</code></li>
+                <li>Atualize o <code>app.json</code> com os novos caminhos</li>
+            </ol>
+        </div>
+
+        <div id="icons-container"></div>
+
+        <script>
+            // SVG do carcará laranja no escudo azul marinho escuro
+            const carcaraSVG = `<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <!-- Gradiente do escudo azul marinho escuro -->
+                    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#0f172a;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#1e293b;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#0f172a;stop-opacity:1" />
+                    </linearGradient>
+                    
+                    <!-- Gradiente do carcará laranja vibrante -->
+                    <linearGradient id="raptorGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#f97316;stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#ea580c;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- Escudo azul marinho escuro -->
+                <path d="M256 40 L380 80 L380 300 C380 380 256 460 256 460 C256 460 132 380 132 300 L132 80 Z" 
+                      fill="url(#shieldGradient)"/>
+                
+                <!-- Carcará laranja vibrante - Cabeça -->
+                <path d="M280 160 C310 155 325 175 320 190 C315 205 295 210 280 208" 
+                      fill="url(#raptorGradient)"/>
+                
+                <!-- Carcará - Bico curvo -->
+                <path d="M320 190 L330 188 L335 193 L325 195 Z" 
+                      fill="url(#raptorGradient)"/>
+                
+                <!-- Carcará - Corpo principal -->
+                <path d="M280 208 C310 205 340 225 335 255 C330 285 310 295 280 292 C250 295 230 285 225 255 C220 225 250 205 280 208" 
+                      fill="url(#raptorGradient)"/>
+                
+                <!-- Carcará - Asa principal (direita) -->
+                <path d="M335 255 C355 250 365 275 360 300 C355 325 340 335 320 332 C345 340 360 360 355 380 C350 400 330 410 310 405" 
+                      fill="url(#raptorGradient)"/>
+                
+                <!-- Carcará - Asa menor (esquerda) -->
+                <path d="M225 255 C205 250 195 275 200 300 C205 325 220 335 240 332 C215 340 200 360 205 380 C210 400 230 410 250 405" 
+                      fill="url(#raptorGradient)"/>
+                
+                <!-- Carcará - Detalhes das penas (linhas divisórias) -->
+                <path d="M300 220 L305 215 L310 225 L305 230 Z" 
+                      fill="#0f172a" 
+                      opacity="0.3"/>
+                <path d="M315 240 L320 235 L325 245 L320 250 Z" 
+                      fill="#0f172a" 
+                      opacity="0.3"/>
+                <path d="M330 260 L335 255 L340 265 L335 270 Z" 
+                      fill="#0f172a" 
+                      opacity="0.3"/>
+                <path d="M345 280 L350 275 L355 285 L350 290 Z" 
+                      fill="#0f172a" 
+                      opacity="0.3"/>
+                
+                <!-- Carcará - Detalhes das penas (asa direita) -->
+                <path d="M350 280 L355 275 L360 285 L355 290 Z" 
+                      fill="#0f172a" 
+                      opacity="0.3"/>
+                <path d="M355 300 L360 295 L365 305 L360 310 Z" 
+                      fill="#0f172a" 
+                      opacity="0.3"/>
+                <path d="M360 320 L365 315 L370 325 L365 330 Z" 
+                      fill="#0f172a" 
+                      opacity="0.3"/>
+                
+                <!-- Carcará - Detalhes das penas (asa esquerda) -->
+                <path d="M200 280 L195 275 L190 285 L195 290 Z" 
+                      fill="#0f172a" 
+                      opacity="0.3"/>
+                <path d="M195 300 L190 295 L185 305 L190 310 Z" 
+                      fill="#0f172a" 
+                      opacity="0.3"/>
+                <path d="M190 320 L185 315 L180 325 L185 330 Z" 
+                      fill="#0f172a" 
+                      opacity="0.3"/>
+                
+                <!-- Carcará - Cauda -->
+                <path d="M280 292 C290 305 300 320 295 335 C290 350 280 345 275 335" 
+                      fill="url(#raptorGradient)"/>
+            </svg>`;
+
+            // Tamanhos de ícones necessários
+            const iconSizes = [
+                { size: 1024, name: 'icon.png', description: 'Ícone principal (1024x1024)' },
+                { size: 512, name: 'icon-blue.png', description: 'Ícone azul (512x512)' },
+                { size: 180, name: 'adaptive-icon.png', description: 'Ícone adaptativo Android (180x180)' },
+                { size: 32, name: 'favicon.png', description: 'Favicon web (32x32)' },
+                { size: 1024, name: 'splash-icon.png', description: 'Splash screen (1024x1024)' }
+            ];
+
+            function svgToCanvas(svgString, size) {
+                return new Promise((resolve) => {
+                    const canvas = document.createElement('canvas');
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext('2d');
+                    
+                    const img = new Image();
+                    const svgBlob = new Blob([svgString], { type: 'image/svg+xml' });
+                    const url = URL.createObjectURL(svgBlob);
+                    
+                    img.onload = function() {
+                        ctx.drawImage(img, 0, 0, size, size);
+                        URL.revokeObjectURL(url);
+                        resolve(canvas);
+                    };
+                    
+                    img.src = url;
+                });
+            }
+
+            function downloadCanvas(canvas, filename) {
+                const link = document.createElement('a');
+                link.download = filename;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+
+            async function generateIcons() {
+                const container = document.getElementById('icons-container');
+                
+                for (const iconConfig of iconSizes) {
+                    const canvas = await svgToCanvas(carcaraSVG, iconConfig.size);
+                    
+                    const iconDiv = document.createElement('div');
+                    iconDiv.className = 'icon-preview';
+                    
+                    const preview = document.createElement('canvas');
+                    preview.width = 100;
+                    preview.height = 100;
+                    const previewCtx = preview.getContext('2d');
+                    previewCtx.drawImage(canvas, 0, 0, 100, 100);
+                    
+                    const label = document.createElement('div');
+                    label.textContent = `${iconConfig.description}`;
+                    label.style.fontSize = '12px';
+                    label.style.marginTop = '5px';
+                    
+                    const downloadBtn = document.createElement('button');
+                    downloadBtn.textContent = 'Download';
+                    downloadBtn.className = 'download-btn';
+                    downloadBtn.onclick = () => downloadCanvas(canvas, iconConfig.name);
+                    
+                    iconDiv.appendChild(preview);
+                    iconDiv.appendChild(label);
+                    iconDiv.appendChild(downloadBtn);
+                    
+                    container.appendChild(iconDiv);
+                }
+            }
+
+            // Inicializar quando a página carregar
+            window.onload = generateIcons;
+        </script>
+    </div>
+</body>
+</html>

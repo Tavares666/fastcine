@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔄 Conversor SVG para PNG</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #020035 0%, #040059 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: white;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .converter {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .preview {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            display: inline-block;
+        }
+        .icon-display {
+            width: 512px;
+            height: 512px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            margin: 10px 0;
+        }
+        .controls {
+            margin: 20px 0;
+        }
+        button {
+            background: #007AFF;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #0056CC;
+        }
+        .download-btn {
+            background: #34C759;
+        }
+        .download-btn:hover {
+            background: #28A745;
+        }
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .step {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #007AFF;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔄 Conversor SVG para PNG</h1>
+        <p>Converta seu ícone SVG para PNG para compatibilidade com Expo</p>
+
+        <div class="converter">
+            <h3>📱 Preview do Ícone SVG</h3>
+            <div class="preview">
+                <svg id="svgIcon" width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ícone do Carcará simplificado -->
+                    <defs>
+                        <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#1e3a8a;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <!-- Escudo principal -->
+                    <path d="M256 50 L400 150 L400 300 Q400 400 256 450 Q112 400 112 300 L112 150 Z" 
+                          fill="url(#shieldGradient)" 
+                          stroke="#ffffff" 
+                          stroke-width="8"/>
+                    
+                    <!-- Corpo do carcará -->
+                    <ellipse cx="256" cy="250" rx="60" ry="80" fill="#ffffff"/>
+                    
+                    <!-- Asas -->
+                    <path d="M200 220 Q180 200 160 220 Q180 240 200 220" fill="#ffffff"/>
+                    <path d="M312 220 Q332 200 352 220 Q332 240 312 220" fill="#ffffff"/>
+                    
+                    <!-- Detalhes -->
+                    <circle cx="240" cy="230" r="8" fill="#1e3a8a"/>
+                    <circle cx="272" cy="230" r="8" fill="#1e3a8a"/>
+                    <path d="M240 270 Q256 280 272 270" stroke="#1e3a8a" stroke-width="4" fill="none"/>
+                </svg>
+            </div>
+
+            <div class="controls">
+                <button onclick="convertToPNG()">🔄 Converter para PNG</button>
+                <button class="download-btn" onclick="downloadPNG()" id="downloadBtn" disabled>💾 Baixar PNG</button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>📋 Instruções para Converter</h3>
+            
+            <div class="step">
+                <h4>1. Converter SVG para PNG</h4>
+                <p>Clique no botão "Converter para PNG" acima para gerar uma versão PNG do ícone.</p>
+            </div>
+
+            <div class="step">
+                <h4>2. Baixar o Arquivo</h4>
+                <p>Após a conversão, clique em "Baixar PNG" para salvar o arquivo no seu computador.</p>
+            </div>
+
+            <div class="step">
+                <h4>3. Substituir no App</h4>
+                <p>Renomeie o arquivo baixado para "icon.png" e substitua em assets/images/</p>
+            </div>
+
+            <div class="step">
+                <h4>4. Atualizar app.json</h4>
+                <p>Atualize o app.json para usar "icon.png" em vez do SVG.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let pngData = null;
+
+        function convertToPNG() {
+            const svg = document.getElementById('svgIcon');
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = 512;
+            canvas.height = 512;
+            
+            // Criar imagem a partir do SVG
+            const svgData = new XMLSerializer().serializeToString(svg);
+            const img = new Image();
+            
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0);
+                pngData = canvas.toDataURL('image/png');
+                document.getElementById('downloadBtn').disabled = false;
+                alert('✅ Conversão concluída! Clique em "Baixar PNG" para salvar.');
+            };
+            
+            img.src = 'data:image/svg+xml;base64,' + btoa(svgData);
+        }
+
+        function downloadPNG() {
+            if (!pngData) {
+                alert('❌ Converta para PNG primeiro!');
+                return;
+            }
+            
+            const link = document.createElement('a');
+            link.download = 'carcara-icon.png';
+            link.href = pngData;
+            link.click();
+        }
+    </script>
+</body>
+</html>

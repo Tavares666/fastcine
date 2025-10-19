@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🦅 Visualizar Ícone do Carcará - Fastcine</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .header {
+            margin-bottom: 40px;
+        }
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .icon-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .icon-preview {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 20px;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .icon-preview svg {
+            width: 100%;
+            height: 100%;
+        }
+        .icon-info h3 {
+            margin: 0 0 10px 0;
+            color: #fbbf24;
+        }
+        .icon-info p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+        .status {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        .instructions h3 {
+            color: #fbbf24;
+            margin-top: 0;
+        }
+        .instructions ol {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        .instructions li {
+            margin: 8px 0;
+            opacity: 0.9;
+        }
+        .code {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-left: 4px solid #fbbf24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🦅 Ícone do Carcará - Fastcine</h1>
+            <p>Visualização dos ícones implementados para o aplicativo de cinema</p>
+        </div>
+
+        <div class="status">
+            <h2>✅ Status da Implementação</h2>
+            <p>O ícone do Carcará foi implementado com sucesso e está configurado no aplicativo!</p>
+        </div>
+
+        <div class="icon-grid">
+            <!-- Ícone Principal -->
+            <div class="icon-card">
+                <div class="icon-preview">
+                    <svg width="150" height="150" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#1e3a8a;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#1e40af;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        
+                        <!-- Escudo -->
+                        <path d="M256 32 L400 80 L400 320 C400 400 256 480 256 480 C256 480 112 400 112 320 L112 80 Z" 
+                              fill="url(#shieldGradient)" 
+                              stroke="#1e3a8a" 
+                              stroke-width="4"/>
+                        
+                        <!-- Carcará - Cabeça -->
+                        <path d="M280 160 C320 150 340 180 335 200 C330 220 300 230 280 225" 
+                              fill="#ffffff" 
+                              opacity="0.95"/>
+                        
+                        <!-- Carcará - Bico -->
+                        <path d="M335 200 L350 195 L355 205 L340 210 Z" 
+                              fill="#ffffff" 
+                              opacity="0.95"/>
+                        
+                        <!-- Carcará - Corpo principal -->
+                        <path d="M280 225 C320 220 360 250 355 290 C350 330 320 350 280 345 C240 350 210 330 205 290 C200 250 240 220 280 225" 
+                              fill="#ffffff" 
+                              opacity="0.95"/>
+                        
+                        <!-- Carcará - Asa direita (principal) -->
+                        <path d="M355 290 C380 280 390 310 385 340 C380 370 355 385 325 380" 
+                              fill="#ffffff" 
+                              opacity="0.9"/>
+                        
+                        <!-- Carcará - Asa esquerda (menor) -->
+                        <path d="M205 290 C180 280 170 310 175 340 C180 370 205 385 235 380" 
+                              fill="#ffffff" 
+                              opacity="0.9"/>
+                        
+                        <!-- Carcará - Detalhes das penas -->
+                        <path d="M300 250 C310 245 315 255 310 265" 
+                              fill="#1e3a8a" 
+                              opacity="0.4"/>
+                        <path d="M320 270 C330 265 335 275 330 285" 
+                              fill="#1e3a8a" 
+                              opacity="0.4"/>
+                        <path d="M340 290 C350 285 355 295 350 305" 
+                              fill="#1e3a8a" 
+                              opacity="0.4"/>
+                        
+                        <!-- Carcará - Cauda -->
+                        <path d="M280 345 C290 360 300 375 295 385 C290 395 280 390 275 380" 
+                              fill="#ffffff" 
+                              opacity="0.9"/>
+                        
+                        <!-- Carcará - Pés/Garras -->
+                        <path d="M270 345 L265 360 L270 365 L275 360 Z" 
+                              fill="#1e3a8a" 
+                              opacity="0.8"/>
+                        <path d="M290 345 L285 360 L290 365 L295 360 Z" 
+                              fill="#1e3a8a" 
+                              opacity="0.8"/>
+                    </svg>
+                </div>
+                <div class="icon-info">
+                    <h3>📱 Ícone Principal</h3>
+                    <p><strong>Arquivo:</strong> carcara-icon.svg</p>
+                    <p><strong>Tamanho:</strong> 512x512px</p>
+                    <p><strong>Uso:</strong> Ícone do app</p>
+                </div>
+            </div>
+
+            <!-- Favicon -->
+            <div class="icon-card">
+                <div class="icon-preview">
+                    <svg width="150" height="150" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="faviconGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#1e3a8a;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#1e40af;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        
+                        <path d="M256 32 L400 80 L400 320 C400 400 256 480 256 480 C256 480 112 400 112 320 L112 80 Z" 
+                              fill="url(#faviconGradient)" 
+                              stroke="#1e3a8a" 
+                              stroke-width="8"/>
+                        
+                        <path d="M280 160 C320 150 340 180 335 200 C330 220 300 230 280 225" 
+                              fill="#ffffff"/>
+                        
+                        <path d="M335 200 L350 195 L355 205 L340 210 Z" 
+                              fill="#ffffff"/>
+                        
+                        <path d="M280 225 C320 220 360 250 355 290 C350 330 320 350 280 345 C240 350 210 330 205 290 C200 250 240 220 280 225" 
+                              fill="#ffffff"/>
+                        
+                        <path d="M355 290 C380 280 390 310 385 340 C380 370 355 385 325 380" 
+                              fill="#ffffff"/>
+                        
+                        <path d="M205 290 C180 280 170 310 175 340 C180 370 205 385 235 380" 
+                              fill="#ffffff"/>
+                        
+                        <path d="M280 345 C290 360 300 375 295 385 C290 395 280 390 275 380" 
+                              fill="#ffffff"/>
+                        
+                        <path d="M270 345 L265 360 L270 365 L275 360 Z" 
+                              fill="#1e3a8a"/>
+                        <path d="M290 345 L285 360 L290 365 L295 360 Z" 
+                              fill="#1e3a8a"/>
+                    </svg>
+                </div>
+                <div class="icon-info">
+                    <h3>🌐 Favicon Web</h3>
+                    <p><strong>Arquivo:</strong> carcara-favicon.svg</p>
+                    <p><strong>Tamanho:</strong> 32x32px</p>
+                    <p><strong>Uso:</strong> Aba do navegador</p>
+                </div>
+            </div>
+
+            <!-- Splash Screen -->
+            <div class="icon-card">
+                <div class="icon-preview">
+                    <svg width="150" height="150" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="splashGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#1e3a8a;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#1e40af;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#1d4ed8;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+                        
+                        <path d="M256 32 L400 80 L400 320 C400 400 256 480 256 480 C256 480 112 400 112 320 L112 80 Z" 
+                              fill="url(#splashGradient)" 
+                              stroke="#1e3a8a" 
+                              stroke-width="6"/>
+                        
+                        <path d="M280 160 C320 150 340 180 335 200 C330 220 300 230 280 225" 
+                              fill="#ffffff" 
+                              opacity="0.95"/>
+                        
+                        <path d="M335 200 L350 195 L355 205 L340 210 Z" 
+                              fill="#ffffff" 
+                              opacity="0.95"/>
+                        
+                        <path d="M280 225 C320 220 360 250 355 290 C350 330 320 350 280 345 C240 350 210 330 205 290 C200 250 240 220 280 225" 
+                              fill="#ffffff" 
+                              opacity="0.95"/>
+                        
+                        <path d="M355 290 C380 280 390 310 385 340 C380 370 355 385 325 380" 
+                              fill="#ffffff" 
+                              opacity="0.9"/>
+                        
+                        <path d="M205 290 C180 280 170 310 175 340 C180 370 205 385 235 380" 
+                              fill="#ffffff" 
+                              opacity="0.9"/>
+                        
+                        <path d="M280 345 C290 360 300 375 295 385 C290 395 280 390 275 380" 
+                              fill="#ffffff" 
+                              opacity="0.9"/>
+                        
+                        <path d="M270 345 L265 360 L270 365 L275 360 Z" 
+                              fill="#1e3a8a" 
+                              opacity="0.8"/>
+                        <path d="M290 345 L285 360 L290 365 L295 360 Z" 
+                              fill="#1e3a8a" 
+                              opacity="0.8"/>
+                    </svg>
+                </div>
+                <div class="icon-info">
+                    <h3>📺 Splash Screen</h3>
+                    <p><strong>Arquivo:</strong> carcara-splash.svg</p>
+                    <p><strong>Tamanho:</strong> 1024x1024px</p>
+                    <p><strong>Uso:</strong> Tela de carregamento</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>🚀 Como Verificar o Ícone no App</h3>
+            <ol>
+                <li><strong>Abra o aplicativo:</strong> O ícone do Carcará deve aparecer na tela inicial</li>
+                <li><strong>Verifique o ícone do app:</strong> No dispositivo, o ícone deve mostrar o Carcará</li>
+                <li><strong>Splash screen:</strong> Durante o carregamento, o Carcará deve aparecer</li>
+                <li><strong>Versão web:</strong> O favicon deve aparecer na aba do navegador</li>
+            </ol>
+
+            <div class="code">
+                <strong>Arquivos de ícone criados:</strong><br>
+                📁 assets/images/carcara-icon.svg<br>
+                📁 assets/images/carcara-favicon.svg<br>
+                📁 assets/images/carcara-splash.svg
+            </div>
+
+            <div class="code">
+                <strong>Configuração no app.json:</strong><br>
+                ✅ Ícone principal configurado<br>
+                ✅ Favicon web configurado<br>
+                ✅ Splash screen configurado<br>
+                ✅ Android adaptive icon configurado
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "expo": {
+    "name": "Fastcine",
+    "slug": "fastcine",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/carcara-icon.svg",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/carcara-icon.svg",
+      "resizeMode": "contain",
+      "backgroundColor": "#020035"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/carcara-icon.svg",
+        "backgroundColor": "#020035"
+      }
+    },
+    "web": {
+      "favicon": "./assets/images/carcara-icon.svg"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "scheme": "fastcine",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

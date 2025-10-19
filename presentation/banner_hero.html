@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemas App - Banner Principal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0A192F 0%, #1A2A3A 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .banner-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0A192F 0%, #1A2A3A 50%, #2C3E50 100%);
+        }
+        
+        .banner-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 1200px;
+            padding: 0 20px;
+        }
+        
+        .app-logo {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #007AFF, #00D4FF, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(0, 122, 255, 0.5);
+        }
+        
+        .tagline {
+            font-size: 1.5rem;
+            color: #E6F1FF;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 122, 255, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #007AFF;
+        }
+        
+        .feature-desc {
+            color: #B8C5D1;
+            line-height: 1.6;
+        }
+        
+        .cta-section {
+            margin-top: 3rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #007AFF, #00D4FF);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 122, 255, 0.4);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 122, 255, 0.6);
+        }
+        
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(0, 122, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        .phone-mockup {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            height: 600px;
+            background: #1A1A1A;
+            border-radius: 40px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            z-index: 3;
+        }
+        
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0A192F, #1A2A3A);
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .phone-content {
+            padding: 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .phone-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #E6F1FF;
+            margin-bottom: 1rem;
+        }
+        
+        .phone-features {
+            color: #B8C5D1;
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 768px) {
+            .phone-mockup {
+                display: none;
+            }
+            
+            .app-logo {
+                font-size: 2.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="banner-container">
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        
+        <div class="banner-content">
+            <h1 class="app-logo">🎬 CINEMAS</h1>
+            <p class="tagline">A experiência cinematográfica que você sempre sonhou</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎫</div>
+                    <h3 class="feature-title">Reserva Inteligente</h3>
+                    <p class="feature-desc">Escolha seus assentos favoritos com visualização em tempo real</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3 class="feature-title">Pagamento Rápido</h3>
+                    <p class="feature-desc">PIX integrado para pagamentos instantâneos e seguros</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎥</div>
+                    <h3 class="feature-title">Trailers HD</h3>
+                    <p class="feature-desc">Assista trailers em alta definição antes de decidir</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Interface Moderna</h3>
+                    <p class="feature-desc">Design elegante e intuitivo para uma experiência única</p>
+                </div>
+            </div>
+            
+            <div class="cta-section">
+                <a href="#" class="cta-button">Experimente Agora</a>
+            </div>
+        </div>
+        
+        <div class="phone-mockup">
+            <div class="phone-screen">
+                <div class="phone-content">
+                    <h2 class="phone-title">Cinemas App</h2>
+                    <p class="phone-features">
+                        ✨ Reserva de assentos<br>
+                        💰 Pagamento via PIX<br>
+                        🎬 Trailers HD<br>
+                        📅 Programação completa<br>
+                        🍿 Combo de pipoca<br>
+                        📱 Interface moderna
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

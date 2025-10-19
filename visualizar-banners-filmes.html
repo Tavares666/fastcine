@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Banners dos Filmes - Fastcine</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #020035 0%, #040059 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            color: white;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .header {
+            margin-bottom: 40px;
+        }
+        .status {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        .movie-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: left;
+        }
+        .movie-poster {
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        .movie-info h3 {
+            color: #fbbf24;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+        }
+        .movie-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+        }
+        .classification {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .classification.l { background-color: #4CAF50; }
+        .classification.twelve { background-color: #FF9800; }
+        .classification.fourteen { background-color: #FF5722; }
+        .classification.sixteen { background-color: #E91E63; }
+        .classification.eighteen { background-color: #9C27B0; }
+        .movie-status {
+            font-size: 12px;
+            color: #fbbf24;
+            font-weight: 600;
+        }
+        .movie-description {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.4;
+            margin: 10px 0;
+        }
+        .movie-price {
+            font-size: 16px;
+            color: #fbbf24;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .instructions {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            text-align: left;
+        }
+        .instructions h3 {
+            color: #fbbf24;
+            margin-top: 0;
+        }
+        .code {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            border-left: 4px solid #fbbf24;
+            overflow-x: auto;
+        }
+        .url-link {
+            color: #fbbf24;
+            text-decoration: underline;
+            font-size: 12px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 Banners dos Filmes - Fastcine</h1>
+            <p>Filmes atualizados com banners reais das imagens fornecidas</p>
+        </div>
+
+        <div class="status">
+            <h2>✅ Banners dos Filmes Implementados!</h2>
+            <p>8 filmes atualizados com banners reais das URLs fornecidas!</p>
+        </div>
+
+        <div class="movies-grid">
+            <!-- Filme 1 -->
+            <div class="movie-card">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.wnZaF46_CVxz-qrgLQ4jwQHaLH?pid=Api" 
+                     alt="A Casa Mágica da Gabby" class="movie-poster">
+                <div class="movie-info">
+                    <h3>A Casa Mágica da Gabby</h3>
+                    <div class="movie-meta">
+                        <span class="classification l">L</span>
+                        <span class="movie-status">EM CARTAZ</span>
+                    </div>
+                    <p class="movie-description">Uma aventura mágica com Gabby e seus amigos gatos em um mundo de fantasia.</p>
+                    <div class="movie-price">R$ 18,00</div>
+                </div>
+                <div class="url-link">URL: https://tse2.mm.bing.net/th/id/OIP.wnZaF46_CVxz-qrgLQ4jwQHaLH?pid=Api</div>
+            </div>
+
+            <!-- Filme 2 -->
+            <div class="movie-card">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.mZRY0Y3IB9vl6k5YXKkoHgHaLH?pid=Api" 
+                     alt="Demon Slayer: Castelo Infinito" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Demon Slayer: Castelo Infinito</h3>
+                    <div class="movie-meta">
+                        <span class="classification eighteen">18</span>
+                        <span class="movie-status">EM CARTAZ</span>
+                    </div>
+                    <p class="movie-description">Tanjiro e seus amigos enfrentam o mais perigoso dos demônios no castelo infinito.</p>
+                    <div class="movie-price">R$ 20,00</div>
+                </div>
+                <div class="url-link">URL: https://tse4.mm.bing.net/th/id/OIP.mZRY0Y3IB9vl6k5YXKkoHgHaLH?pid=Api</div>
+            </div>
+
+            <!-- Filme 3 -->
+            <div class="movie-card">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.wHq4yk30uYQTEG7U4QpA6wHaK-?pid=Api" 
+                     alt="WICKED" class="movie-poster">
+                <div class="movie-info">
+                    <h3>WICKED</h3>
+                    <div class="movie-meta">
+                        <span class="classification fourteen">14</span>
+                        <span class="movie-status">PRÉ-ESTREIA</span>
+                    </div>
+                    <p class="movie-description">A história nunca contada das Bruxas de Oz.</p>
+                    <div class="movie-price">R$ 22,00</div>
+                </div>
+                <div class="url-link">URL: https://tse2.mm.bing.net/th/id/OIP.wHq4yk30uYQTEG7U4QpA6wHaK-?pid=Api</div>
+            </div>
+
+            <!-- Filme 4 -->
+            <div class="movie-card">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.wOvK6G4A4PzC9tvC3a-lmAHaLH?pid=Api" 
+                     alt="Anime Legends" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Anime Legends</h3>
+                    <div class="movie-meta">
+                        <span class="classification twelve">12</span>
+                        <span class="movie-status">PRÉ-ESTREIA</span>
+                    </div>
+                    <p class="movie-description">Uma épica aventura anime com heróis lendários.</p>
+                    <div class="movie-price">R$ 19,00</div>
+                </div>
+                <div class="url-link">URL: https://tse1.mm.bing.net/th/id/OIP.wOvK6G4A4PzC9tvC3a-lmAHaLH?pid=Api</div>
+            </div>
+
+            <!-- Filme 5 -->
+            <div class="movie-card">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.b_QE4ib0zY1vJSl7U2vK8gHaLH?pid=Api" 
+                     alt="Aventuras Fantásticas" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Aventuras Fantásticas</h3>
+                    <div class="movie-meta">
+                        <span class="classification twelve">12</span>
+                        <span class="movie-status">EM CARTAZ</span>
+                    </div>
+                    <p class="movie-description">Uma jornada épica através de mundos mágicos e criaturas lendárias.</p>
+                    <div class="movie-price">R$ 21,00</div>
+                </div>
+                <div class="url-link">URL: https://tse4.mm.bing.net/th/id/OIP.b_QE4ib0zY1vJSl7U2vK8gHaLH?pid=Api</div>
+            </div>
+
+            <!-- Filme 6 -->
+            <div class="movie-card">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.sScjytV5r1bFvKdfZq9V1AHaLH?pid=Api" 
+                     alt="Heróis do Amanhã" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Heróis do Amanhã</h3>
+                    <div class="movie-meta">
+                        <span class="classification fourteen">14</span>
+                        <span class="movie-status">EM CARTAZ</span>
+                    </div>
+                    <p class="movie-description">Os super-heróis mais poderosos se unem para salvar o universo.</p>
+                    <div class="movie-price">R$ 23,00</div>
+                </div>
+                <div class="url-link">URL: https://tse3.mm.bing.net/th/id/OIP.sScjytV5r1bFvKdfZq9V1AHaLH?pid=Api</div>
+            </div>
+
+            <!-- Filme 7 -->
+            <div class="movie-card">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.3TbQwksFbHtEqR1INh2iZgHaLH?pid=Api" 
+                     alt="Mistério da Floresta" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Mistério da Floresta</h3>
+                    <div class="movie-meta">
+                        <span class="classification sixteen">16</span>
+                        <span class="movie-status">PRÉ-ESTREIA</span>
+                    </div>
+                    <p class="movie-description">Uma investigação sobrenatural em uma floresta misteriosa.</p>
+                    <div class="movie-price">R$ 17,00</div>
+                </div>
+                <div class="url-link">URL: https://tse2.mm.bing.net/th/id/OIP.3TbQwksFbHtEqR1INh2iZgHaLH?pid=Api</div>
+            </div>
+
+            <!-- Filme 8 -->
+            <div class="movie-card">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.Abyi0m5kVgrC89c2NAAQxgHaLH?pid=Api" 
+                     alt="Aventuras Espaciais" class="movie-poster">
+                <div class="movie-info">
+                    <h3>Aventuras Espaciais</h3>
+                    <div class="movie-meta">
+                        <span class="classification twelve">12</span>
+                        <span class="movie-status">EM CARTAZ</span>
+                    </div>
+                    <p class="movie-description">Uma missão épica através das galáxias em busca de novos mundos.</p>
+                    <div class="movie-price">R$ 24,00</div>
+                </div>
+                <div class="url-link">URL: https://tse3.mm.bing.net/th/id/OIP.Abyi0m5kVgrC89c2NAAQxgHaLH?pid=Api</div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>🚀 Como Verificar os Banners no App</h3>
+            <ol>
+                <li><strong>Acesse a tela principal:</strong> O app deve mostrar os novos banners dos filmes</li>
+                <li><strong>Verifique o carregamento:</strong> As imagens devem aparecer automaticamente</li>
+                <li><strong>Teste a navegação:</strong> Toque nos filmes para ver os detalhes</li>
+                <li><strong>Confirme os dados:</strong> Títulos, preços e classificações devem estar corretos</li>
+            </ol>
+
+            <div class="code">
+                <strong>Mudanças implementadas:</strong><br>
+                📁 app/(tabs)/index.tsx<br>
+                🎬 8 filmes com banners reais<br>
+                🔗 URLs das imagens integradas<br>
+                📊 Dados atualizados (títulos, preços, classificações)<br>
+                🎯 Interface mantida e funcional
+            </div>
+
+            <div class="code">
+                <strong>Estrutura dos dados:</strong><br>
+                cartaz: { uri: 'URL_DA_IMAGEM' }<br>
+                titulo: 'Nome do Filme'<br>
+                classificacao: 'L', '12', '14', '16', '18'<br>
+                status: 'EM CARTAZ', 'PRÉ-ESTREIA'<br>
+                preco: 'R$ XX,XX'
+            </div>
+        </div>
+
+        <div class="status">
+            <h3>🎯 Resultado Final</h3>
+            <p>O aplicativo Fastcine agora possui:</p>
+            <ul style="text-align: left;">
+                <li>🎬 <strong>8 filmes com banners reais</strong> das imagens fornecidas</li>
+                <li>🖼️ <strong>Carregamento automático</strong> das imagens via URLs</li>
+                <li>📱 <strong>Interface responsiva</strong> com grid de filmes</li>
+                <li>🎨 <strong>Classificações coloridas</strong> por faixa etária</li>
+                <li>✨ <strong>Status dos filmes</strong> (EM CARTAZ, PRÉ-ESTREIA)</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

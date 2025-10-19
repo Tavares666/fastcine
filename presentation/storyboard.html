@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinemas App - Storyboard do Trailer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0A192F;
+            color: white;
+            padding: 2rem;
+        }
+        
+        .storyboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #007AFF, #00D4FF, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 3rem;
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 3rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #007AFF, #00D4FF, #FF6B35);
+            transform: translateX(-50%);
+        }
+        
+        .scene {
+            display: flex;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .scene:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+        
+        .scene-content {
+            flex: 1;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .scene:nth-child(odd) .scene-content {
+            text-align: right;
+            padding-right: 4rem;
+        }
+        
+        .scene:nth-child(even) .scene-content {
+            text-align: left;
+            padding-left: 4rem;
+        }
+        
+        .scene-time {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: #007AFF;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0, 122, 255, 0.4);
+        }
+        
+        .scene-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #E6F1FF;
+            margin-bottom: 1rem;
+        }
+        
+        .scene-description {
+            color: #B8C5D1;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .scene-elements {
+            list-style: none;
+        }
+        
+        .scene-elements li {
+            color: #E6F1FF;
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .scene-elements li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #007AFF;
+        }
+        
+        .scene-visual {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        
+        .visual-box {
+            width: 300px;
+            height: 200px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .visual-box.opening {
+            background: linear-gradient(135deg, #0A192F, #1A2A3A);
+            border: 3px solid #007AFF;
+            box-shadow: 0 0 30px rgba(0, 122, 255, 0.5);
+        }
+        
+        .visual-box.problem {
+            background: linear-gradient(135deg, #FF6B35, #FF8E53);
+            border: 3px solid #FF6B35;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+        }
+        
+        .visual-box.solution {
+            background: linear-gradient(135deg, #007AFF, #00D4FF);
+            border: 3px solid #00D4FF;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+        }
+        
+        .visual-box.demo {
+            background: linear-gradient(135deg, #1A2A3A, #2C3E50);
+            border: 3px solid #00D4FF;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+        
+        .visual-box.cta {
+            background: linear-gradient(135deg, #007AFF, #FF6B35);
+            border: 3px solid #FF6B35;
+            box-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+        }
+        
+        .phone-mockup {
+            width: 120px;
+            height: 200px;
+            background: #1A1A1A;
+            border-radius: 20px;
+            padding: 10px;
+            position: relative;
+        }
+        
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0A192F, #1A2A3A);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        
+        .icon-large {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .section-divider {
+            text-align: center;
+            margin: 4rem 0;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #E6F1FF;
+            margin-bottom: 1rem;
+        }
+        
+        .section-desc {
+            color: #B8C5D1;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 2rem;
+            }
+            
+            .scene {
+                flex-direction: column !important;
+            }
+            
+            .scene-content {
+                text-align: left !important;
+                padding: 1rem !important;
+            }
+            
+            .scene-time {
+                position: static;
+                transform: none;
+                margin: 1rem auto;
+                display: inline-block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="storyboard-container">
+        <h1 class="title">🎬 Storyboard do Trailer</h1>
+        
+        <div class="timeline">
+            <!-- Cena 1: Abertura -->
+            <div class="scene">
+                <div class="scene-content">
+                    <h2 class="scene-title">Abertura Impactante</h2>
+                    <p class="scene-description">
+                        Logo do app aparecendo com animação elegante em tela preta, 
+                        estabelecendo a identidade visual e o tom profissional.
+                    </p>
+                    <ul class="scene-elements">
+                        <li>Logo "CINEMAS" em fade-in</li>
+                        <li>Gradiente azul-cyan</li>
+                        <li>Música épica de fundo</li>
+                        <li>Efeito de brilho</li>
+                    </ul>
+                </div>
+                <div class="scene-time">0-5s</div>
+                <div class="scene-visual">
+                    <div class="visual-box opening">
+                        <div>
+                            <div class="icon-large">🎬</div>
+                            <div>CINEMAS</div>
+                            <div style="font-size: 0.8rem; margin-top: 0.5rem;">A experiência que você sempre sonhou</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cena 2: Problema -->
+            <div class="scene">
+                <div class="scene-content">
+                    <h2 class="scene-title">Identificação do Problema</h2>
+                    <p class="scene-description">
+                        Montagem rápida mostrando as dores dos usuários: filas longas, 
+                        assentos ocupados, pagamento demorado.
+                    </p>
+                    <ul class="scene-elements">
+                        <li>Filas longas no cinema</li>
+                        <li>Assentos já ocupados</li>
+                        <li>Processo de pagamento lento</li>
+                        <li>Dificuldade para escolher horários</li>
+                    </ul>
+                </div>
+                <div class="scene-time">5-10s</div>
+                <div class="scene-visual">
+                    <div class="visual-box problem">
+                        <div>
+                            <div class="icon-large">😤</div>
+                            <div>Você já passou por isso?</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cena 3: Solução -->
+            <div class="scene">
+                <div class="scene-content">
+                    <h2 class="scene-title">Apresentação da Solução</h2>
+                    <p class="scene-description">
+                        Transição suave para a apresentação do app como solução 
+                        definitiva para todos os problemas identificados.
+                    </p>
+                    <ul class="scene-elements">
+                        <li>Logo do app com efeito de brilho</li>
+                        <li>Mudança de tom musical</li>
+                        <li>Transição elegante</li>
+                        <li>Expectativa criada</li>
+                    </ul>
+                </div>
+                <div class="scene-time">10-15s</div>
+                <div class="scene-visual">
+                    <div class="visual-box solution">
+                        <div>
+                            <div class="icon-large">✨</div>
+                            <div>Apresentamos a solução definitiva</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-divider">
+            <h2 class="section-title">Demonstração das Funcionalidades</h2>
+            <p class="section-desc">Mostra prática de todas as funcionalidades principais do app</p>
+        </div>
+        
+        <div class="timeline">
+            <!-- Cena 4: Login -->
+            <div class="scene">
+                <div class="scene-content">
+                    <h2 class="scene-title">Acesso Rápido e Seguro</h2>
+                    <p class="scene-description">
+                        Demonstração do processo de login elegante e seguro, 
+                        mostrando a interface moderna do app.
+                    </p>
+                    <ul class="scene-elements">
+                        <li>App abrindo com animação</li>
+                        <li>Tela de login elegante</li>
+                        <li>Tema escuro profissional</li>
+                        <li>Processo rápido e intuitivo</li>
+                    </ul>
+                </div>
+                <div class="scene-time">15-20s</div>
+                <div class="scene-visual">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div>
+                                <div>🔐</div>
+                                <div>Login</div>
+                                <div style="font-size: 0.6rem;">Acesso rápido e seguro</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cena 5: Catálogo -->
+            <div class="scene">
+                <div class="scene-content">
+                    <h2 class="scene-title">Catálogo de Filmes</h2>
+                    <p class="scene-description">
+                        Navegação pelo catálogo de filmes com visualização de posters 
+                        e reprodução de trailers em alta definição.
+                    </p>
+                    <ul class="scene-elements">
+                        <li>Scroll pelos filmes em destaque</li>
+                        <li>Posters com efeito hover</li>
+                        <li>Botão de trailer destacado</li>
+                        <li>Qualidade HD visível</li>
+                    </ul>
+                </div>
+                <div class="scene-time">20-30s</div>
+                <div class="scene-visual">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div>
+                                <div>🎥</div>
+                                <div>Filmes</div>
+                                <div style="font-size: 0.6rem;">Trailers HD</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cena 6: Assentos -->
+            <div class="scene">
+                <div class="scene-content">
+                    <h2 class="scene-title">Seleção de Assentos</h2>
+                    <p class="scene-description">
+                        Sistema interativo de seleção de assentos com visualização 
+                        em tempo real da disponibilidade.
+                    </p>
+                    <ul class="scene-elements">
+                        <li>Mapa de assentos interativo</li>
+                        <li>Seleção em tempo real</li>
+                        <li>Visualização clara</li>
+                        <li>Feedback imediato</li>
+                    </ul>
+                </div>
+                <div class="scene-time">30-35s</div>
+                <div class="scene-visual">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div>
+                                <div>🎫</div>
+                                <div>Assentos</div>
+                                <div style="font-size: 0.6rem;">Escolha seus favoritos</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cena 7: Pagamento -->
+            <div class="scene">
+                <div class="scene-content">
+                    <h2 class="scene-title">Pagamento Instantâneo</h2>
+                    <p class="scene-description">
+                        Processo de pagamento via PIX com geração de QR Code 
+                        e confirmação instantânea da transação.
+                    </p>
+                    <ul class="scene-elements">
+                        <li>Tela de pagamento PIX</li>
+                        <li>QR Code sendo gerado</li>
+                        <li>Confirmação instantânea</li>
+                        <li>Notificação de sucesso</li>
+                    </ul>
+                </div>
+                <div class="scene-time">35-45s</div>
+                <div class="scene-visual">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div>
+                                <div>💳</div>
+                                <div>PIX</div>
+                                <div style="font-size: 0.6rem;">Pagamento instantâneo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cena 8: Admin -->
+            <div class="scene">
+                <div class="scene-content">
+                    <h2 class="scene-title">Painel Administrativo</h2>
+                    <p class="scene-description">
+                        Dashboard administrativo com estatísticas em tempo real 
+                        e ferramentas de gestão completas.
+                    </p>
+                    <ul class="scene-elements">
+                        <li>Dashboard com estatísticas</li>
+                        <li>Gestão de filmes e sessões</li>
+                        <li>Controle de reservas</li>
+                        <li>Relatórios detalhados</li>
+                    </ul>
+                </div>
+                <div class="scene-time">45-50s</div>
+                <div class="scene-visual">
+                    <div class="phone-mockup">
+                        <div class="phone-screen">
+                            <div>
+                                <div>⚙️</div>
+                                <div>Admin</div>
+                                <div style="font-size: 0.6rem;">Controle total</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-divider">
+            <h2 class="section-title">Fechamento e Call-to-Action</h2>
+            <p class="section-desc">Encerramento impactante com chamada para ação clara</p>
+        </div>
+        
+        <div class="timeline">
+            <!-- Cena 9: Benefícios -->
+            <div class="scene">
+                <div class="scene-content">
+                    <h2 class="scene-title">Benefícios Principais</h2>
+                    <p class="scene-description">
+                        Montagem rápida destacando os principais benefícios: 
+                        moderno, seguro, rápido e conveniente.
+                    </p>
+                    <ul class="scene-elements">
+                        <li>Interface moderna</li>
+                        <li>Segurança robusta</li>
+                        <li>Velocidade de processamento</li>
+                        <li>Conveniência total</li>
+                    </ul>
+                </div>
+                <div class="scene-time">50-60s</div>
+                <div class="scene-visual">
+                    <div class="visual-box demo">
+                        <div>
+                            <div class="icon-large">⚡</div>
+                            <div>Moderno • Seguro • Rápido • Conveniente</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cena 10: CTA Final -->
+            <div class="scene">
+                <div class="scene-content">
+                    <h2 class="scene-title">Chamada para Ação</h2>
+                    <p class="scene-description">
+                        Logo final com informações de contato e chamada clara 
+                        para download e experimentação do app.
+                    </p>
+                    <ul class="scene-elements">
+                        <li>Logo final animado</li>
+                        <li>Informações de contato</li>
+                        <li>Call-to-action claro</li>
+                        <li>Música no clímax</li>
+                    </ul>
+                </div>
+                <div class="scene-time">60-75s</div>
+                <div class="scene-visual">
+                    <div class="visual-box cta">
+                        <div>
+                            <div class="icon-large">🚀</div>
+                            <div>CINEMAS</div>
+                            <div style="font-size: 0.8rem; margin-top: 0.5rem;">A revolução do cinema digital</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
