@@ -290,7 +290,8 @@ export default function CheckInScreen() {
 
       try {
         //const realReservations = await paymentService.getReservationHistory();
-        allReservations = [...realReservations];
+        //allReservations = [...realReservations];
+        allReservations = [];
       } catch {
         allReservations = [];
       }
