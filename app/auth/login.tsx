@@ -119,15 +119,12 @@ export default function LoginScreen() {
         <View style={styles.content}>
           {/* Header with Icon */}
           <View style={styles.header}>
-            <View style={styles.iconContainer}>
-              <View style={styles.appIconContainer}>
-                {/* Ícone do Carcará SVG */}
+            <View style={[styles.iconContainer, { backgroundColor: 'transparent' }]}>
                 <Image 
-                  source={require('@/assets/images/carcara-icon.svg')}
+                  source={require('@/assets/icons/logo.png')}
                   style={styles.carcaraSvgIcon}
                   resizeMode="contain"
                 />
-              </View>
             </View>
             <Text style={styles.welcomeText}>Bem-vindo de volta!</Text>
           </View>
@@ -222,8 +219,9 @@ export default function LoginScreen() {
           <View style={styles.footer}>
             <Text style={styles.footerText}>Não tem uma conta? </Text>
             <TouchableOpacity onPress={handleRegister}>
-              <Text style={styles.registerText}>Cadastre-se</Text>
+              <Text style={styles.registerText}>Cadastre-se
               <Ionicons name="arrow-forward" size={16} color="#020035" style={styles.arrowIcon} />
+              </Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -449,7 +447,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   carcaraSvgIcon: {
-    width: 60,
-    height: 60,
+    resizeMode: 'contain',
+    backgroundColor: 'transparent',
+    width: 100,
+    height: 100,
   },
 });

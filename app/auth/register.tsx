@@ -112,7 +112,7 @@ export default function RegisterScreen() {
   };
 
   const handleBackToLogin = () => {
-    router.back();
+    router.push('/auth/login');
   };
 
   const updateFormData = (field: string, value: string) => {
@@ -149,13 +149,12 @@ export default function RegisterScreen() {
               <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
             </TouchableOpacity>
             
-            <View style={styles.iconContainer}>
-              {/* Ícone do Carcará SVG */}
+            <View style={[styles.iconContainer, { backgroundColor: 'transparent' }]}>
               <Image 
-                source={require('@/assets/images/carcara-icon.svg')}
-                style={styles.carcaraSvgIcon}
-                resizeMode="contain"
-              />
+                  source={require('@/assets/icons/logo.png')}
+                  style={styles.carcaraSvgIcon}
+                  resizeMode="contain"
+                />
             </View>
             <Text style={styles.welcomeText}>Criar Nova Conta</Text>
           </View>
@@ -280,8 +279,9 @@ export default function RegisterScreen() {
           <View style={styles.footer}>
             <Text style={styles.footerText}>Já tem uma conta? </Text>
             <TouchableOpacity onPress={handleBackToLogin}>
-              <Text style={styles.loginText}>Faça login</Text>
+              <Text style={styles.loginText}>Faça login
               <Ionicons name="arrow-forward" size={16} color="#020035" style={styles.arrowIcon} />
+              </Text>
             </TouchableOpacity>
           </View>
         </ScrollView>
@@ -484,7 +484,7 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   carcaraSvgIcon: {
-    width: 60,
-    height: 60,
+    width: 100,
+    height: 100,
   },
 });

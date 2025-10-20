@@ -14,6 +14,7 @@ export interface PaymentData {
 
 export interface ReservationData {
   id: string;
+  reservationId: string;
   userId: string;
   movieId: string;
   movieTitle: string;
@@ -69,6 +70,7 @@ class PaymentService {
       // Criar reserva
       const reservation: ReservationData = {
         id: payment.reservationId,
+        reservationId: payment.reservationId,
         userId: await this.getCurrentUserId(),
         movieId: `movie_${Date.now()}`,
         movieTitle: reservationData.movieTitle,

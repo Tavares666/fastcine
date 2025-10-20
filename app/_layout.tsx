@@ -27,10 +27,17 @@ export default function RootLayout() {
           <Stack.Screen name="auth/login" options={{ headerShown: false }} />
           <Stack.Screen name="auth/register" options={{ headerShown: false }} />
           <Stack.Screen name="auth/admin-login" options={{ headerShown: false }} />
+          <Stack.Screen name="onboarding/welcome" options={{ headerShown: false }} />
+          <Stack.Screen name="onboarding/permissions" options={{ headerShown: false }} />
+          <Stack.Screen name="onboarding/preferences" options={{ headerShown: false }} />
+          <Stack.Screen name="onboarding/terms" options={{ headerShown: false }} />
           <Stack.Screen name="filme/[id]" options={{ headerShown: false }} />
           <Stack.Screen name="seats" options={{ headerShown: false }} />
           <Stack.Screen name="payment" options={{ headerShown: false }} />
-          <Stack.Screen name="+not-found" />
+          <Stack.Screen name="telas_extras/profile" options={{ headerShown: false }} />
+          <Stack.Screen name="checkin" options={{ headerShown: false }} />
+          <Stack.Screen name="telas_extras/history" options={{ headerShown: false }} />
+          <Stack.Screen name="telas_extras/admin" options={{ headerShown: false }} />
         </Stack>
         <StatusBar style="auto" />
       </ThemeProvider>

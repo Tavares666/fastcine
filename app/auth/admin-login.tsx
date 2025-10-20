@@ -2,16 +2,16 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import React, { useState } from 'react';
 import {
-    Alert,
-    Dimensions,
-    KeyboardAvoidingView,
-    Platform,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View
+  Alert,
+  Dimensions,
+  KeyboardAvoidingView,
+  Platform,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
 } from 'react-native';
 
 import { ThemedView } from '@/components/ThemedView';
@@ -54,7 +54,7 @@ export default function AdminLoginScreen() {
       Alert.alert(
         'Sucesso!', 
         'Login de administrador realizado com sucesso!',
-        [{ text: 'OK', onPress: () => router.replace('/(tabs)/admin') }]
+        [{ text: 'OK', onPress: () => router.replace('/telas_extras/admin') }]
       );
     } catch (error) {
       Alert.alert('Erro', 'Erro interno do servidor');
@@ -93,7 +93,7 @@ export default function AdminLoginScreen() {
         
         {/* Header */}
         <View style={styles.header}>
-          <TouchableOpacity style={styles.backButton} onPress={handleBackToLogin}>
+          <TouchableOpacity style={styles.backButton} onPress={() => router.back() as any}>
             <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
           </TouchableOpacity>
           
@@ -211,7 +211,7 @@ export default function AdminLoginScreen() {
             <Text style={styles.demoButtonText}>Preencher Credenciais Demo</Text>
           </TouchableOpacity>
           <Text style={styles.demoInfo}>
-            Para testar, crie um usuário com role 'admin' no Firestore{'\n'}
+            Para testar, crie um usuário com role &apos;admin&apos; no Firestore{'\n'}
             Email: seu@email.com{'\n'}
             Senha: sua_senha{'\n'}
             Código: ADMIN2024

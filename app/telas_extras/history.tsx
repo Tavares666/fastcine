@@ -1,15 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
+import { LinearGradient as ExpoLinearGradient } from 'expo-linear-gradient';
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
-    Alert,
-    RefreshControl,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  Alert,
+  RefreshControl,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
 
 import { ThemedView } from '@/components/ThemedView';
@@ -20,9 +21,10 @@ interface HistoryItemProps {
   reservation: ReservationData;
   payment: PaymentData | null;
   onPress: () => void;
+  onOpenCheckin: () => void;
 }
 
-const HistoryItem = ({ reservation, payment, onPress }: HistoryItemProps) => {
+const HistoryItem = ({ reservation, payment, onPress, onOpenCheckin }: HistoryItemProps) => {
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'paid': return '#4CAF50';
@@ -53,7 +55,7 @@ const HistoryItem = ({ reservation, payment, onPress }: HistoryItemProps) => {
   };
 
   return (
-    <TouchableOpacity style={styles.historyItem} onPress={onPress}>
+    <TouchableOpacity style={styles.historyItem} onPress={onPress} activeOpacity={0.9}>
       <View style={styles.historyHeader}>
         <View style={styles.movieInfo}>
           <Ionicons name="film-outline" size={20} color="#FF6B35" />
@@ -98,6 +100,18 @@ const HistoryItem = ({ reservation, payment, onPress }: HistoryItemProps) => {
           </Text>
         </View>
       )}
+
+      {/* Ações */}
+      <View style={styles.itemActions}>
+        <TouchableOpacity style={styles.openCheckinButton} onPress={onOpenCheckin}>
+          <Ionicons name="qr-code" size={18} color="#FFFFFF" />
+          <Text style={styles.openCheckinText}>Abrir Check-in</Text>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.detailsButton} onPress={onPress}>
+          <Ionicons name="information-circle-outline" size={18} color="#FF6B35" />
+          <Text style={styles.detailsButtonText}>Detalhes</Text>
+        </TouchableOpacity>
+      </View>
     </TouchableOpacity>
   );
 };
@@ -183,11 +197,25 @@ export default function HistoryScreen() {
     <ThemedView style={styles.container}>
       <StatusBar barStyle="light-content" backgroundColor="rgba(2, 0, 53, 0.9)" />
       
-      {/* Header */}
-      <View style={styles.header}>
-        <Text style={styles.headerTitle}>🎬 Meu Histórico</Text>
-        <Text style={styles.headerSubtitle}>Suas compras e reservas</Text>
-      </View>
+      {/* Header com Gradiente */}
+      <ExpoLinearGradient
+        colors={[ 'rgba(2, 0, 53, 0.9)', '#030047', 'transparent' ]}
+        style={styles.header}
+      >
+        <View style={styles.headerContent}>
+          <TouchableOpacity 
+            style={styles.backButton}
+            onPress={() => router.back()}
+          >
+            <Ionicons name="arrow-back" size={24} color="#FFFFFF" />
+          </TouchableOpacity>
+          <View style={styles.headerCenter}>
+            <Text style={styles.headerTitle}>🎬 Meu Histórico</Text>
+            <Text style={styles.headerSubtitle}>Suas compras e reservas</Text>
+          </View>
+          <View style={styles.placeholder} />
+        </View>
+      </ExpoLinearGradient>
 
       {/* Estatísticas */}
       <View style={styles.statsContainer}>
@@ -239,6 +267,7 @@ export default function HistoryScreen() {
                 reservation={reservation}
                 payment={payment || null}
                 onPress={() => handleItemPress(reservation)}
+                onOpenCheckin={() => router.push({ pathname: '/checkin', params: { reservation: JSON.stringify(reservation) } })}
               />
             );
           })
@@ -266,7 +295,23 @@ const styles = StyleSheet.create({
   header: {
     padding: 20,
     paddingTop: (StatusBar.currentHeight || 0) + 20,
-    backgroundColor: '#1A1F3A',
+  },
+  headerContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  backButton: {
+    padding: 8,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    borderRadius: 8,
+  },
+  headerCenter: {
+    alignItems: 'center',
+    flex: 1,
+  },
+  placeholder: {
+    width: 40,
   },
   headerTitle: {
     fontSize: 28,
@@ -338,10 +383,12 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
   },
   historyItem: {
-    backgroundColor: '#1A1F3A',
+    backgroundColor: 'rgba(26, 31, 58, 0.9)',
     padding: 16,
     borderRadius: 12,
     marginBottom: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.1)',
   },
   historyHeader: {
     flexDirection: 'row',
@@ -414,6 +461,41 @@ const styles = StyleSheet.create({
     paddingTop: 8,
     borderTopWidth: 1,
     borderTopColor: '#333',
+  },
+  itemActions: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 12,
+  },
+  openCheckinButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: '#FF6B35',
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 10,
+  },
+  openCheckinText: {
+    color: '#FFFFFF',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+  detailsButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(255, 107, 53, 0.15)',
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 10,
+    borderWidth: 2,
+    borderColor: 'rgba(255, 107, 53, 0.5)'
+  },
+  detailsButtonText: {
+    color: '#FF6B35',
+    fontSize: 14,
+    fontWeight: 'bold',
   },
   paymentMethod: {
     flexDirection: 'row',

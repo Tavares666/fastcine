@@ -14,10 +14,9 @@ export default function AuthScreen() {
         if (user.email === 'admin@cinema.com') {
           router.replace('/(tabs)/admin');
         } else {
-          router.replace('/(tabs)/');
+          router.replace('/(tabs)');
         }
       } else {
-        // Usuário não está autenticado, redirecionar para login
         router.replace('/auth/login');
       }
     }

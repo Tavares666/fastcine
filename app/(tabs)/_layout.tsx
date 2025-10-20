@@ -54,6 +54,13 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <MaterialIcons size={28} name="settings" color={color} />,
         }}
       />
+      <Tabs.Screen
+        name="todas"
+        options={{
+          title: 'NAVEGAÇÃO',
+          tabBarIcon: ({ color }) => <MaterialIcons size={28} name="navigation" color={color} />,
+        }}
+      />
     </Tabs>
   );
 }

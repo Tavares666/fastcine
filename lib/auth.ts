@@ -18,7 +18,7 @@ export interface User {
   email: string;
   name: string;
   phone: string;
-  role: 'user' | 'admin' | 'super';
+  role: 'user' | 'admin' | 'super' | 'auxiliar';
   created_at: string;
   updated_at?: string;
 }
@@ -252,7 +252,7 @@ export const authService = {
   },
 
   // Promover usuário para admin (apenas super pode fazer isso)
-  async promoteToAdmin(superUserId: string, targetUserId: string, newRole: 'user' | 'admin' | 'super'): Promise<{ success: boolean; error: string | null }> {
+  async promoteToAdmin(superUserId: string, targetUserId: string, newRole: 'user' | 'admin' | 'super' | 'auxiliar'): Promise<{ success: boolean; error: string | null }> {
     try {
       // Verificar se quem está promovendo é super
       const superUser = await this.getUserById(superUserId);
